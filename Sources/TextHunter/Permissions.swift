@@ -91,7 +91,6 @@ struct WelcomeView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 12) {
-                Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 48, height: 48)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Welcome to TextHunter").font(.title3.weight(.semibold))
                     Text("TextHunter copies the text in any area of the screen. Allow these permissions now so it’s ready when you need it.")
