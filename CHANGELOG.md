@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.3
+
+- Recognition reads each capture's pixels once, not twice, when it marks special text.
+- Closing the Welcome window stops its permission checks (they kept running every second).
 
 - New icon, redrawn with the rest of the suite from one shared design (same glass parts, light, shadows and safe area on every icon).
 

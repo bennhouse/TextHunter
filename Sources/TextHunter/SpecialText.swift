@@ -258,7 +258,7 @@ enum SpecialText {
         for label in labels {
             let text = "[\(label.kind == .superscript ? "superscript" : "subscript"): \(label.text)]"
             let mid = (label.minX + label.maxX) / 2
-            var token = Token(text: text, minX: label.minX, maxX: label.maxX,
+            let token = Token(text: text, minX: label.minX, maxX: label.maxX,
                               glueLeft: label.touchesLeft, glueRight: label.touchesRight)
             // Inside a word (H₂O): split it after as many characters as there are glyphs of ink
             // before the label. A label past the word's last glyph goes after it instead.
