@@ -43,7 +43,11 @@ enum TextRecognizer {
             let b = obs.boundingBox
             return TextLine(text: text, rect: CGRect(x: b.minX * w, y: b.minY * h, width: b.width * w, height: b.height * h))
         }
-        if labelSpecialText, let bitmap = Bitmap(image), let background = bitmap.dominant(in: bitmap.whole, step: 4, fine: true) {
+        // The bitmap and its background colour are worked out once and used by both passes.
+        let analysis: (bitmap: Bitmap, background: RGB)? = labelSpecialText ? Bitmap(image).flatMap { bitmap in
+            bitmap.dominant(in: bitmap.whole, step: 4, fine: true).map { (bitmap, $0) }
+        } : nil
+        if let (bitmap, background) = analysis {
             pieces = zip(pieces, candidates).map { piece, candidate in
                 var piece = piece
                 if let color = SpecialText.bubbleColor(around: piece.rect, in: bitmap, background: background) {
@@ -58,7 +62,7 @@ enum TextRecognizer {
             }
         }
         let lines = groupIntoLines(pieces)
-        if labelSpecialText, let bitmap = Bitmap(image), let background = bitmap.dominant(in: bitmap.whole, step: 4, fine: true) {
+        if let (bitmap, background) = analysis {
             return Roles.label(lines, bitmap: bitmap, background: background)
         }
         return lines

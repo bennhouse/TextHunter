@@ -59,6 +59,13 @@ enum Permissions {
 final class WelcomeWindow {
     static let shared = WelcomeWindow()
     private var window: NSWindow?
+    private var closeObserver: NSObjectProtocol?
+
+    private func release() {
+        if let closeObserver { NotificationCenter.default.removeObserver(closeObserver) }
+        closeObserver = nil
+        window = nil
+    }
 
     /// On the first launch after installation (and from the menu, Permissions…).
     func show() {
@@ -70,9 +77,11 @@ final class WelcomeWindow {
             w.styleMask = [.titled, .closable]
             w.isReleasedWhenClosed = false
             w.center()
-            // Closing it in any way (button, ⌘W, red dot) counts as seen: it's shown once.
-            NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: w, queue: .main) { _ in
+            // Closing it in any way (button, ⌘W, red dot) counts as seen: it's shown once. The window
+            // is let go, so its view (and the timer that checks the permissions) stops too.
+            closeObserver = NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: w, queue: .main) { [weak self] _ in
                 UserDefaults.standard.set(true, forKey: Permissions.welcomeKey)
+                DispatchQueue.main.async { self?.release() }
             }
             window = w
         }
