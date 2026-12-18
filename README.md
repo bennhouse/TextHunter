@@ -2,6 +2,8 @@
 
 # TextHunter
 
+**Status:** Stable · part of [Selfmade Utilities](https://github.com/bennhouse)
+
 TextHunter lives in the Mac menu bar and copies the text from any part of the screen. Press the shortcut, drag over the text you want, and the text is on the clipboard. There is no window, no preview and no screenshot left behind.
 
 It also has a **Scratchpad**: a floating note you call up with ⇧⌘T, for text you need for a moment. It keeps its text from one opening to the next.
